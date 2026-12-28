@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: Tool_KeyCard
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   id: keyCard
-  toolName: Tarjeta Llave
+  toolName: Key Card
   icon: {fileID: 21300000, guid: e085eb992a01acd4ba9b9836d06c4a98, type: 3}
-  toolPrefab: {fileID: 0}

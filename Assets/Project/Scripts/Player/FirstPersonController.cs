@@ -1,87 +1,96 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FirstPersonController : MonoBehaviour
 {
     [Header("Movement")]
-    public float walkSpeed = 5f;
-    public float runSpeed = 9f;
-    public float gravity = -9.81f;
-    public float jumpHeight = 1.5f;
-
-    public float climbSpeed = 3f;
-
-    private bool isCrouch = false;
-
-    private bool isOnLadder = false;
+    [SerializeField] private float walkSpeed = 5f;
+    [SerializeField] private float runSpeed = 9f;
+    [SerializeField] private float gravity = -9.81f;
+    [SerializeField] private float jumpHeight = 1.5f;
+    [SerializeField] private float climbSpeed = 3f;
 
     [Header("Camera Look")]
     public Transform cameraTransform;
-    public float mouseSensitivity = 200f;
-    public float minLookX = -80f;
-    public float maxLookX = 80f;
+
+    [SerializeField] private float mouseLookSensitivity = 0.1f;
+    [SerializeField] private float gamepadLookSensitivity = 120f;
+
+    [SerializeField] private float minLookX = -80f;
+    [SerializeField] private float maxLookX = 80f;
+
+    [Header("Interactor")]
+    [SerializeField] private float interactDistance = 3f;
+    [SerializeField] private LayerMask interactMask;
 
     private CharacterController controller;
+    private PlayerControls controls;
+
     private float verticalVelocity;
     private float xRotation = 0f;
 
-    [Header("Interactor")]
-    public float interactDistance = 3f;
-    public LayerMask interactMask;
+    private bool isCrouch = false;
+    private bool isOnLadder = false;
 
-    void Start()
+    private void Awake()
     {
         controller = GetComponent<CharacterController>();
+
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls.Player.Disable();
     }
 
     void Update()
     {
-        if (GameManager.Instance.gameState == GameState.Play)
+        if (GameManager.Instance.gameState != GameState.Play)
+            return;
+
+        Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
+        Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
+
+        HandleMovement(moveInput);
+        HandleLook(lookInput);
+
+        if (controls.Player.Interact.WasPressedThisFrame())
         {
-            HandleMovement();
-            HandleMouseLook();
+            Interact();
+        }
 
-            if (Input.GetKeyDown(KeyCode.E))
+        if (controls.Player.Crouch.WasPressedThisFrame())
+        {
+            Crouch();
+        }
+
+        if (isOnLadder)
+        {
+            verticalVelocity = 0f;
+
+            if (moveInput.y > 0.1f)
             {
-                Interact();
-            }
+                Vector3 climb = Vector3.up * climbSpeed;
 
-            if (Input.GetKeyDown(KeyCode.CapsLock))
-            {
-                Crouch();
-            }
-
-            if (isOnLadder)
-            {
-                verticalVelocity = 0f;
-
-                if (Input.GetKey(KeyCode.W))
-                {
-                    verticalVelocity = 1f;
-                    Vector3 climb = Vector3.up * verticalVelocity * climbSpeed;
-                    controller.Move(climb * Time.deltaTime);
-                }
+                controller.Move(climb * Time.deltaTime);
             }
         }
     }
 
     //Movimiento del personaje
-    void HandleMovement()
+    void HandleMovement(Vector2 input)
     {
-        float inputX = Input.GetAxis("Horizontal");
-        float InputZ = Input.GetAxis("Vertical");
+        Vector3 move = transform.right * input.x + transform.forward * input.y;
 
-        // Dirección relativa a donde estamos mirando
-        Vector3 move = transform.right * inputX + transform.forward * InputZ;
+        float speed = controls.Player.Sprint.IsPressed() ? runSpeed : walkSpeed;
 
-        // Correr
-        if (Input.GetButton("Sprint"))
-        {
-            controller.Move(move * runSpeed * Time.deltaTime);
-        }
-        else
-        {
-            controller.Move(move * walkSpeed * Time.deltaTime);
-        }
+        controller.Move(move * speed * Time.deltaTime);
 
         // Gravedad
         if (controller.isGrounded && verticalVelocity < 0)
@@ -91,29 +100,42 @@ public class FirstPersonController : MonoBehaviour
 
 
         // Salto
-        if (Input.GetButtonDown("Jump"))
+        if (controls.Player.Jump.WasPressedThisFrame())
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
 
         verticalVelocity += gravity * Time.deltaTime;
+
         controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
     }
 
     //Rotación de la cámara
-    void HandleMouseLook()
+    void HandleLook(Vector2 input)
     {
-        // Movimiento del ratón
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        bool usingGamepad = controls.Player.Look.activeControl?.device is Gamepad;
 
-        // Rotar la cámara arriba/abajo
-        xRotation -= mouseY;
+        float lookX;
+        float lookY;
+
+        if (usingGamepad)
+        {
+            lookX = input.x * gamepadLookSensitivity * Time.deltaTime;
+            lookY = input.y * gamepadLookSensitivity * Time.deltaTime;
+        }
+        else
+        {
+            lookX = input.x * mouseLookSensitivity;
+            lookY = input.y * mouseLookSensitivity;
+        }
+
+        xRotation -= lookY;
+
         xRotation = Mathf.Clamp(xRotation, minLookX, maxLookX);
-        cameraTransform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
-        // Rotar cuerpo izquierda/derecha
-        transform.Rotate(Vector3.up * mouseX);
+        cameraTransform.localRotation = Quaternion.Euler(xRotation, 0, 0);
+
+        transform.Rotate(Vector3.up * lookX);
     }
 
     //Interacciones con otros elementos
@@ -153,7 +175,6 @@ public class FirstPersonController : MonoBehaviour
         if (other.CompareTag("Ladder"))
         {
             isOnLadder = true;
-            Debug.Log("Entrando al trigger");
         }
     }
 

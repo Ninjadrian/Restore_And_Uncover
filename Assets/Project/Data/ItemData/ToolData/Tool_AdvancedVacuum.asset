@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tool_AdvancedVacuum
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   id: Advancedvacuum
-  toolName: Aspiradora Avanzada
+  toolName: Advanced Vacuum
   icon: {fileID: 21300000, guid: fac0f9176d40ecd429ae14419b956106, type: 3}

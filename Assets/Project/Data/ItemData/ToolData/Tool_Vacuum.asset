@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tool_Vacuum
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   id: vacuum
-  toolName: Aspiradora
+  toolName: Vacuum
   icon: {fileID: 21300000, guid: 5f60c8fcae03dff41b7c1e9075d02560, type: 3}

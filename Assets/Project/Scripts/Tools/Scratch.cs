@@ -5,9 +5,26 @@ public class Scratch : MonoBehaviour
     public float hitDistance = 1f;
     public ParticleSystem carpetDustEffect;
 
+    private PlayerControls controls;
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
+    }
+
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (controls.Player.UseTool.WasPressedThisFrame())
         {
             RemoveRugPiece();
         }

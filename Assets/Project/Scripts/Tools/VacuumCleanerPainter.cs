@@ -24,6 +24,8 @@ public class VacuumCleanerPainter : MonoBehaviour
 
     public ParticleSystem glitterEffect;
 
+    private PlayerControls controls;
+
     private static readonly int CenterRadiusId = Shader.PropertyToID("_CenterRadius");
     private static readonly int StrenghtId = Shader.PropertyToID("_Strength");
 
@@ -35,6 +37,18 @@ public class VacuumCleanerPainter : MonoBehaviour
         {
             brushMat = new Material(brushShader);
         }
+
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
     }
 
     private void OnDestroy()
@@ -44,7 +58,7 @@ public class VacuumCleanerPainter : MonoBehaviour
 
     private void Update()
     {
-        if (!Input.GetMouseButton(0)) return;
+        if (!controls.Player.UseTool.IsPressed()) return;
 
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if (!Physics.Raycast(ray, out RaycastHit hit, maxDistance, cleanableMask)) return;

@@ -4,17 +4,36 @@ public class ToolHotKeys : MonoBehaviour
 {
     public ToolRig toolRig;
 
+    private PlayerControls controls;
     private int currentIndex = -1;
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) EquipSlot(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) EquipSlot(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) EquipSlot(2);
-        if (Input.GetKeyDown(KeyCode.Alpha4)) EquipSlot(3);
-        if (Input.GetKeyDown(KeyCode.Alpha5)) EquipSlot(4);
+        if (controls.Player.Tool1.WasPressedThisFrame()) EquipSlot(0);
+        if (controls.Player.Tool2.WasPressedThisFrame()) EquipSlot(1);
+        if (controls.Player.Tool3.WasPressedThisFrame()) EquipSlot(2);
+        if (controls.Player.Tool4.WasPressedThisFrame()) EquipSlot(3);
+        if (controls.Player.Tool5.WasPressedThisFrame()) EquipSlot(4);
 
-        float scroll = Input.mouseScrollDelta.y;
+        if (controls.Player.NextTool.WasPressedThisFrame()) EquipSlot(currentIndex + 1);
+        if (controls.Player.PreviousTool.WasPressedThisFrame()) EquipSlot(currentIndex - 1);
+
+        float scroll = controls.Player.ToolScroll.ReadValue<float>();
 
         if (scroll > 0) 
         {

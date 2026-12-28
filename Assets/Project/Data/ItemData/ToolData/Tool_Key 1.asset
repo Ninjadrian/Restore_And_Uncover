@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tool_Key 1
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   id: key_01
-  toolName: Llave de cuarto principal derecha
+  toolName: Master Bedroom Key (Right)
   icon: {fileID: 21300000, guid: bb09c9f41ce93be41a3f31f4540cd92e, type: 3}

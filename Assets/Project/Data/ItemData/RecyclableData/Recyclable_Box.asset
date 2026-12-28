@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Recyclable_Box
   m_EditorClassIdentifier: Assembly-CSharp::RecyclableData
   id: 
-  toolName: "Cart\xF3n"
+  toolName: Cardboard
   icon: {fileID: 0}
   materialType: 2

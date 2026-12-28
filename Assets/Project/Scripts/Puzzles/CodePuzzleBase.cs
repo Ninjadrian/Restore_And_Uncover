@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public abstract class CodePuzzleBase : MonoBehaviour, IInteractable
 {
@@ -14,7 +15,8 @@ public abstract class CodePuzzleBase : MonoBehaviour, IInteractable
     [SerializeField] protected GameObject puzzleObjects;
 
     [Header("Camera Movement")]
-    [SerializeField] protected float mouseSensitivity = 200f;
+    [SerializeField] protected float mouseSensitivity = 0.1f;
+    [SerializeField] protected float gamepadSensitivity = 120f;
     [SerializeField] protected float minLookX = -40;
     [SerializeField] protected float maxLookX = 40;
     [SerializeField] protected float minLookY = 160;
@@ -29,23 +31,42 @@ public abstract class CodePuzzleBase : MonoBehaviour, IInteractable
 
     [SerializeField] private TMP_Text codeText;
 
+    private PlayerControls controls;
+
     private float xRotation;
     private float yRotation = 180f;
     private string value = "";
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
+    }
 
     protected virtual void Update()
     {
         if (GameManager.Instance.gameState != GameState.Puzzle)
             return;
 
-        HandleMouseLook();
+        Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
 
-        if (Input.GetKeyUp(KeyCode.E))
+        HandleLook(lookInput);
+
+        if (controls.Player.PuzzleInteraction.WasPressedThisFrame())
         {
             HandlePuzzleInteraction();
         }
 
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (controls.Player.QuitPuzzle.WasPressedThisFrame()) 
         {
             DeactivePuzzle();
         }
@@ -87,15 +108,28 @@ public abstract class CodePuzzleBase : MonoBehaviour, IInteractable
         GameManager.Instance.gameState = GameState.Play;
     }
 
-    private void HandleMouseLook()
+    private void HandleLook(Vector2 input)
     {
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        bool usingGamepad = controls.Player.Look.activeControl?.device is Gamepad;
 
-        xRotation -= mouseY;
+        float lookX;
+        float lookY;
+
+        if (usingGamepad)
+        {
+            lookX = input.x * gamepadSensitivity * Time.deltaTime;
+            lookY = input.y * gamepadSensitivity * Time.deltaTime;
+        }
+        else
+        {
+            lookX = input.x * mouseSensitivity;
+            lookY = input.y * mouseSensitivity;
+        }
+
+        xRotation -= lookY;
         xRotation = Mathf.Clamp(xRotation, minLookX, maxLookX);
 
-        yRotation += mouseX;
+        yRotation += lookX;
         yRotation = Mathf.Clamp(yRotation, minLookY, maxLookY);
 
         puzzleCamera.transform.localRotation = Quaternion.Euler(xRotation, yRotation, 0f);

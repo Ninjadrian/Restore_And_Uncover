@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Recyclable_Bottle
   m_EditorClassIdentifier: Assembly-CSharp::RecyclableData
   id: Plastic_01
-  toolName: Plastico
+  toolName: Plastic
   icon: {fileID: 0}
   materialType: 1

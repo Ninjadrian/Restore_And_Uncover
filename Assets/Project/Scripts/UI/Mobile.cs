@@ -19,6 +19,8 @@ public class Mobile : MonoBehaviour
 
     private bool isMobileActive;
 
+    private PlayerControls controls;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -28,6 +30,8 @@ public class Mobile : MonoBehaviour
         }
 
         Instance = this;
+
+        controls = new PlayerControls();
 
         ClearMessages();
 
@@ -40,11 +44,21 @@ public class Mobile : MonoBehaviour
         ShowMessages("msg_intro_level1", introMessages);
     }
 
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
+    }
+
     private void Update()
     {
         if (GameManager.Instance.gameState == GameState.Play)
         {
-            if (Input.GetKeyDown(KeyCode.Z))
+            if (controls.Player.Mobile.WasPressedThisFrame())
             {
                 MobileUI();
             }

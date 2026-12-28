@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PauseMenuManager : MonoBehaviour
@@ -16,6 +18,15 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private GameObject videoPanel;
     [SerializeField] private GameObject controlPanel;
 
+    [Header("First Options")]
+    [SerializeField] private GameObject firstPauseMenuButton;
+    [SerializeField] private GameObject firstOptionsButton;
+    [SerializeField] private GameObject firstAudioSlider;
+    [SerializeField] private GameObject firstControlButton;
+    [SerializeField] private GameObject firstCreditsButton;
+
+    private PlayerControls controls;
+
     private bool isPaused;
 
     private void Awake()
@@ -30,12 +41,24 @@ public class PauseMenuManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
+        controls = new PlayerControls();
+
         Clear();
+    }
+
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) 
+        if (controls.Player.Pause.WasPressedThisFrame()) 
         {
             if (isPaused)
             {
@@ -47,6 +70,14 @@ public class PauseMenuManager : MonoBehaviour
         }
     }
 
+    private void SelectFirstButton(GameObject button)
+    {
+        if (EventSystem.current == null || button == null)
+            return;
+
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(button);
+    }
     private void Clear()
     {
         pausePanel?.SetActive(false);
@@ -75,6 +106,8 @@ public class PauseMenuManager : MonoBehaviour
         Menu();
 
         GameManager.Instance.Pause();
+
+        SelectFirstButton(firstPauseMenuButton);
     }
 
     public void Menu()

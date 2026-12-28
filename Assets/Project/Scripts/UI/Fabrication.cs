@@ -1,13 +1,13 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.HID;
 using UnityEngine.UI;
 
 public class Fabrication : MonoBehaviour
 {
     public GameObject fabricationPanel;
-    public GameObject hud;
 
     public Image blueprint;
     public Image result;
@@ -17,29 +17,58 @@ public class Fabrication : MonoBehaviour
     public TMP_Text cardboardAmount;
     public TMP_Text electronicAmount;
 
+    [SerializeField] private GameObject firstButton;
+
     public int indexFabricationItem = 0;
 
     private bool isFabricationActive;
 
     private bool canFabricate = false;
 
+    private PlayerControls controls;
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls?.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls?.Player.Disable();
+    }
+
     private void Update()
     {
         if (GameManager.Instance.gameState == GameState.Play ||
             GameManager.Instance.gameState == GameState.Fabricate)
         {
-            if (Input.GetKeyDown(KeyCode.F))
+            if (controls.Player.Fabrication.WasPressedThisFrame())
             {
                 Fabricate();
             }
         }
     }
 
+    private void SelectFirstButton(GameObject button)
+    {
+        if (EventSystem.current == null || button == null)
+            return;
+
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(button);
+    }
+
     public void Fabricate()
     {        
         isFabricationActive = !isFabricationActive;
         fabricationPanel.SetActive(isFabricationActive);  
-        hud.SetActive(!isFabricationActive);
+
+        SelectFirstButton(firstButton);
 
         if (isFabricationActive)
         {
