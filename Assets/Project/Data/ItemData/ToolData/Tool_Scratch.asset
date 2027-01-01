@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tool_Scratch
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   id: scratch
-  toolName: Cratch
+  toolName: Scraper
   icon: {fileID: 21300000, guid: 85ac732f8fe439942b61b25d4094f392, type: 3}

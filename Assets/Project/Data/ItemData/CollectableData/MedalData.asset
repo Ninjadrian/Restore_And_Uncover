@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: MedalData
   m_EditorClassIdentifier: Assembly-CSharp::CollectableData
   id: medal
-  toolName: Medalla
+  toolName: Medal
   icon: {fileID: 0}
   collectableType: 2
