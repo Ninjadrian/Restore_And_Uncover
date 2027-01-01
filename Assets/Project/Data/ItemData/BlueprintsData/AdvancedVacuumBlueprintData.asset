@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AdvancedVacuumBlueprintData
   m_EditorClassIdentifier: Assembly-CSharp::BlueprintData
   id: adVacBlueprint
-  toolName: Advanced Vacuum Bluerprint
+  toolName: Advanced Vacuum Blueprint
   icon: {fileID: 21300000, guid: 8e574333e0edc6a4982fb9f70653097f, type: 3}
   resultTool: {fileID: 11400000, guid: a66b3f687c5bf32478b3973e0fdf3b1b, type: 2}
   metalAmount: 17

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tool_Lantern
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   id: lantern
-  toolName: Lantern
+  toolName: Flashlight
   icon: {fileID: 21300000, guid: 830084d0f536fd146841f1b15d4381b9, type: 3}
