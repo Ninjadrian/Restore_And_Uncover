@@ -10414,10 +10414,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FabricationCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 5806376597320928156, guid: bef1ce3a05178db42877d73387cc7765, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16150,6 +16146,10 @@ PrefabInstance:
       propertyPath: cleanlinessPanel
       value: 
       objectReference: {fileID: 359761390}
+    - target: {fileID: 4281619698536016736, guid: 27fadc8d20203214ea77a59df1a4d2cf, type: 3}
+      propertyPath: mouseSensitivity
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 4867491097472902149, guid: 27fadc8d20203214ea77a59df1a4d2cf, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ActivePuzzle

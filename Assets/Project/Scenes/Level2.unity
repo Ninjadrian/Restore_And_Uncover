@@ -2855,13 +2855,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FabricationUI
   fabricationPanel: {fileID: 1116906106}
-  hud: {fileID: 70376469}
   blueprint: {fileID: 225120416}
   result: {fileID: 1088981454}
   metalAmount: {fileID: 1132394382}
   plasticAmount: {fileID: 1214331155}
   cardboardAmount: {fileID: 2107813499}
   electronicAmount: {fileID: 299281941}
+  firstButton: {fileID: 0}
   indexFabricationItem: 0
 --- !u!4 &151710115
 Transform:
@@ -19501,7 +19501,8 @@ MonoBehaviour:
   counterDayPanel: {fileID: 70376471}
   toolPanel: {fileID: 70376470}
   puzzleObjects: {fileID: 823248487}
-  mouseSensitivity: 200
+  mouseSensitivity: 0.1
+  gamepadSensitivity: 120
   minLookX: 5
   maxLookX: 85
   minLookY: 130
@@ -27313,6 +27314,10 @@ PrefabInstance:
     - target: {fileID: 5806376597320928156, guid: bef1ce3a05178db42877d73387cc7765, type: 3}
       propertyPath: m_Name
       value: FabricationCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 6522930626424750012, guid: bef1ce3a05178db42877d73387cc7765, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8414532833169132078, guid: bef1ce3a05178db42877d73387cc7765, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

@@ -40,7 +40,7 @@ public class WorkDayTimer : MonoBehaviour
     private void UpdateUI()
     {
         clockText.text = $"{currentHour:00}:{currentMinute:00}/08:00";
-        dayText.text = "Día " + currentDay;
+        dayText.text = "Day " + currentDay;
     }
 
     private void AddMinute()
